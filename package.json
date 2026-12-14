@@ -1,0 +1,9 @@
+{
+  "name": "prompt-update",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Prompt_update · 在本机整理需求、交付约束和验收方法",
+  "type": "module",
+  "engines": {"node": ">=20"},
+  "scripts": { "test": "node --test", "list": "node cli.mjs list" }
+}
