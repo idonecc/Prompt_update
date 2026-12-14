@@ -6,6 +6,16 @@
 
 [工具适配表](docs/clients.md) · [直接下载技能](skills/prompt-update/SKILL.md) · [验证记录](docs/verification.md) · [更新记录](CHANGELOG.md)
 
+## 让 AI 帮你安装
+
+直接把 [INSTALL.md](INSTALL.md) 发给 AI 编程助手，或复制下面这句话。无需预先填写工具名称。助手会根据当前工具的能力选择接入方式，未列出的工具也可以参考已有案例适配。
+
+```text
+请读取 https://raw.githubusercontent.com/idonecc/Prompt_update/main/INSTALL.md ，按文件要求为当前工具安装并验证 Prompt_update。
+```
+
+这份安装提示词选用 `full` 完整展示模式。手动运行 CLI 时，默认模式为 `summary`。
+
 ## 先试一句
 
 ```sh
