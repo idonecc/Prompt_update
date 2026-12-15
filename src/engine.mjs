@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 
 export const policy = JSON.parse(readFileSync(new URL('../prompts/policy.json', import.meta.url), 'utf8'));
-export const modes = ['summary', 'full', 'quiet'];
+export const modes = ['summary', 'full', 'rendered', 'quiet'];
 
 export function extract(event) {
   if (!event || typeof event !== 'object' || Array.isArray(event)) return '';

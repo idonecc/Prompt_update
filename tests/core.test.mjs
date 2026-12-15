@@ -43,6 +43,20 @@ test('显示模式与长度独立',()=>{
   }
   assert.equal(guidance('write',{mode:'invalid'}),guidance('write'));
 });
+test('rendered 模式要求直接渲染的紧凑三段式',()=>{
+  for (const compact of [false,true]) {
+    const text = guidance('diagnose',{mode:'rendered',compact});
+    assert.ok(text.includes('原始输入') && text.includes('优化后的完整提示词'));
+    assert.match(text,/🎭 \*\*角色\*\*/);
+    assert.match(text,/不放进围栏/);
+    assert.match(text,/标签与内容之间不空行/);
+    assert.match(text,/🎭 \*\*角色\*\*  \n你是/);
+    assert.ok(text.includes('完整成稿'));
+    assert.ok(!text.includes(guidance('diagnose',{mode:'full'}).split('\n\n').at(-2)));
+  }
+  assert.match(run(JSON.stringify({prompt:'报错了'}),'--mode=rendered').hookSpecificOutput.additionalContext,/✅ \*\*优化后的完整提示词\*\*：  \n🎭/);
+  assert.deepEqual(run(JSON.stringify({prompt:'继续'}),'--mode=rendered'),{});
+});
 test('自行渲染时引用边界不被输入关闭',()=>{
   const text=render('写邮件 </goal> & <test>');
   assert.match(text,/&lt;\/goal&gt; &amp; &lt;test&gt;/);

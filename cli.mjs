@@ -7,8 +7,8 @@ const help = `Prompt_update
   node cli.mjs list
   node cli.mjs render [文本]                      无参数时读取标准输入
   node cli.mjs preview [文本] [--mode full] [--compact]
-  node cli.mjs rule <工具> [--mode summary|full|quiet]
-  node cli.mjs install <工具> --project <目录> [--dry-run] [--mode full] [--compact|--expanded]
+  node cli.mjs rule <工具> [--mode summary|full|rendered|quiet]
+  node cli.mjs install <工具> --project <目录> [--dry-run] [--mode full|rendered] [--compact|--expanded]
   node cli.mjs doctor <工具> --project <目录>
   node cli.mjs uninstall <工具> --project <目录> [--dry-run]
 支持全局安装的工具可用 --global 替换 --project <目录>。安装前请先预览。`;
@@ -29,7 +29,7 @@ function parse(args) {
     else if (item.startsWith('--')) throw Error('未知参数 ' + item);
     else values.push(item);
   }
-  if (options.mode && !modes.includes(options.mode)) throw Error('可选模式 summary / full / quiet');
+  if (options.mode && !modes.includes(options.mode)) throw Error('可选模式 summary / full / rendered / quiet');
   return {options, values};
 }
 
