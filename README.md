@@ -52,7 +52,7 @@ node cli.mjs install codex --project "../my-project" --mode full
 | 显示选项 | 表现 |
 | --- | --- |
 | `--mode summary` | 默认。简短确认或直接执行，要求提示词时交付完整成稿 |
-| `--mode full` | 首次回复展示原始输入、优化后的理解和完整提示词，之后继续执行 |
+| `--mode full` | 首次回复展示原始输入、任务复述和完整提示词，之后继续执行 |
 | `--mode rendered` | 同 full 的三段式，但完整提示词直接渲染（不放代码块、无 XML 标签），紧凑排版：每个小标题单独一行，内容紧接下一行，只在不同部分之间空行 |
 | `--mode quiet` | 直接给结果，省略优化说明 |
 | `--compact` / `--expanded` | 减少或恢复指导文本长度，与展示方式分别控制 |
